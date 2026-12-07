@@ -42,7 +42,8 @@ Das ist entscheidend für:
 
 ```bash
 # 1. Repository klonen oder ZIP entpacken
-cd SpringBootBasic-Tag7-Scopes
+cd SpringBootBasic-Tag7-Scopes                  # ZIP von java-developer.online
+# oder: cd Tag-7-spring-boot-Basic-scopes-master   (ZIP von GitHub)
 
 # 2. Dependencies installieren
 mvn clean install
@@ -60,6 +61,14 @@ Nach dem Start:
 ```
 🌐 URL: http://localhost:8080
 📊 Übersicht: http://localhost:8080
+👥 Personen & Favoriten (Session Scope): http://localhost:8080/persons
+📈 Statistiken (Application Scope): http://localhost:8080/admin/stats
+🔌 REST: http://localhost:8080/api/persons
+```
+
+Start wie im Blogbeitrag geht ebenfalls (ein eigenes `dev`-Profil ist nicht nötig):
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
 ---

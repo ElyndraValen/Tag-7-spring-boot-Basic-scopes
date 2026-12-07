@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personen &amp; Favoriten</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <h1>👥 Personen &amp; Favoriten</h1>
+        <p class="subtitle">Session Scope: jede Browser-Session hat ihre eigenen Favoriten</p>
+        <a th:href="@{/}" class="btn btn-secondary">← Zurück zur Übersicht</a>
+    </header>
+
+    <div class="container">
+        <div class="info-box">
+            <h3>Favoriten: <span th:text="${favoriteCount}">0</span></h3>
+            <p>Öffne diese Seite in einem zweiten Browser: dort ist die Favoriten-Liste leer,
+               die Personen-Liste (Singleton) ist dieselbe.</p>
+        </div>
+
+        <div class="demo-section">
+            <table class="comparison-table">
+                <thead>
+                    <tr><th>ID</th><th>Vorname</th><th>Nachname</th><th>E-Mail</th><th>Favorit</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="person : ${persons}">
+                        <td th:text="${person.id}">1</td>
+                        <td th:text="${person.firstname}">Max</td>
+                        <td th:text="${person.lastname}">Mustermann</td>
+                        <td th:text="${person.email}">max@example.com</td>
+                        <td>
+                            <form th:if="${!favorites.isFavorite(person.id)}" th:action="@{/persons/favorite/add}" method="post">
+                                <input type="hidden" name="personId" th:value="${person.id}">
+                                <button type="submit" class="btn">☆ Als Favorit markieren</button>
+                            </form>
+                            <form th:if="${favorites.isFavorite(person.id)}" th:action="@{/persons/favorite/remove}" method="post">
+                                <input type="hidden" name="personId" th:value="${person.id}">
+                                <button type="submit" class="btn btn-secondary">★ Favorit entfernen</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p><a th:href="@{/admin/stats}" class="btn btn-secondary">📊 Statistiken (Application Scope)</a></p>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Java Fleet Systems Consulting - Spring Boot Basic Tag 7</p>
+    </footer>
+</body>
+</html>

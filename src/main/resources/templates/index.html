@@ -102,6 +102,23 @@
                 </div>
                 <a th:href="@{/comparison}" class="btn btn-secondary">Vergleich anzeigen</a>
             </div>
+
+            <!-- Beispiele aus dem Blogbeitrag -->
+            <div class="scope-card">
+                <div class="icon">👥</div>
+                <h3>Personen &amp; Favoriten</h3>
+                <p><strong>Session Scope in der Praxis</strong></p>
+                <p>PersonFavorites aus dem Blogbeitrag: jede Browser-Session hat ihre eigenen Favoriten.</p>
+                <a th:href="@{/persons}" class="btn">Zu den Personen</a>
+            </div>
+
+            <div class="scope-card">
+                <div class="icon">📈</div>
+                <h3>Application Statistics</h3>
+                <p><strong>Application Scope in der Praxis</strong></p>
+                <p>ApplicationStatistics aus dem Blogbeitrag: Zähler, die alle User gemeinsam sehen.</p>
+                <a th:href="@{/admin/stats}" class="btn">Zu den Statistiken</a>
+            </div>
         </div>
 
         <div class="demo-section">

@@ -32,6 +32,8 @@ public class SpringScopesApplication {
                 "║   • /session              - Session Scope Demo           ║\n" +
                 "║   • /application          - Application Scope Demo       ║\n" +
                 "║   • /comparison           - Scope Vergleich              ║\n" +
+                "║   • /persons              - Personen & Favoriten         ║\n" +
+                "║   • /admin/stats          - Application Statistics       ║\n" +
                 "╚══════════════════════════════════════════════════════════╝\n");
     }
 }
